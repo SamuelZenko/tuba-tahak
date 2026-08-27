@@ -1,0 +1,225 @@
+<title>TUBA ťahák</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --papier: #f6f8f5;
+    --povrch: #ffffff;
+    --atrament: #22282b;
+    --tlmena: #647069;
+    --linka: #dde3dd;
+    --zelen: #2f9e5f;
+    --zelen-jemna: #e7f4ec;
+    --modra: #2b5bc8;
+    --cervena: #d2403a;
+    --oranz: #d98a1f;
+    --chip-bg: #eef1ed;
+    --kbd-bg: #ffffff;
+    --kbd-hrana: #c9d1c9;
+  }
+  :root:not([data-theme="light"]) {
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --papier: #171c1a;
+      --povrch: #1f2522;
+      --atrament: #e4eae5;
+      --tlmena: #93a099;
+      --linka: #2e3733;
+      --zelen: #4dbb7d;
+      --zelen-jemna: #1f3129;
+      --modra: #7da2ef;
+      --cervena: #ef7a75;
+      --oranz: #e8a94f;
+      --chip-bg: #262d29;
+      --kbd-bg: #262d29;
+      --kbd-hrana: #3c4640;
+    }
+  }
+  :root[data-theme="dark"] {
+    --papier: #171c1a;
+    --povrch: #1f2522;
+    --atrament: #e4eae5;
+    --tlmena: #93a099;
+    --linka: #2e3733;
+    --zelen: #4dbb7d;
+    --zelen-jemna: #1f3129;
+    --modra: #7da2ef;
+    --cervena: #ef7a75;
+    --oranz: #e8a94f;
+    --chip-bg: #262d29;
+    --kbd-bg: #262d29;
+    --kbd-hrana: #3c4640;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--papier);
+    color: var(--atrament);
+    font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .obal { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+  header { margin-bottom: 40px; }
+  .nadtitul {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--zelen); margin: 0 0 6px;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 42px); font-weight: 700;
+    letter-spacing: -0.02em; margin: 0 0 10px; text-wrap: balance;
+  }
+  .uvod { color: var(--tlmena); max-width: 60ch; margin: 0; }
+  .uvod code {
+    font-family: "IBM Plex Mono", Consolas, monospace; font-size: 0.9em;
+    background: var(--chip-bg); padding: 1px 6px; border-radius: 4px;
+  }
+  section { margin-top: 40px; }
+  h2 {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--tlmena);
+    margin: 0 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--linka);
+  }
+  .riadok {
+    display: grid; grid-template-columns: 220px 1fr; gap: 8px 20px;
+    padding: 10px 0; border-bottom: 1px solid var(--linka);
+    align-items: baseline;
+  }
+  .riadok.vnoreny { padding-left: 26px; grid-template-columns: 194px 1fr; }
+  @media (max-width: 560px) {
+    .riadok, .riadok.vnoreny { grid-template-columns: 1fr; gap: 2px; padding-left: 0; }
+  }
+  .prikaz {
+    font-family: "IBM Plex Mono", Consolas, monospace;
+    font-size: 14px; font-weight: 600; color: var(--zelen);
+    white-space: nowrap;
+  }
+  .riadok.vnoreny .prikaz { color: var(--atrament); font-weight: 500; }
+  .popis { color: var(--atrament); font-size: 15px; }
+  .popis small { color: var(--tlmena); }
+  kbd {
+    font-family: "IBM Plex Mono", Consolas, monospace; font-size: 12px;
+    background: var(--kbd-bg); border: 1px solid var(--kbd-hrana);
+    border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px;
+    white-space: nowrap;
+  }
+  .bodka {
+    display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+    margin-right: 9px; vertical-align: baseline; transform: translateY(1px);
+    border: 1px solid rgba(0,0,0,0.15);
+  }
+  .stavy { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 14px 0 4px; }
+  .stav { display: flex; align-items: center; font-size: 14px; color: var(--atrament); }
+  .zlate {
+    margin-top: 48px; background: var(--zelen-jemna);
+    border-left: 3px solid var(--zelen); border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+  }
+  .zlate h2 { border: none; padding: 0; margin: 0 0 8px; color: var(--zelen); }
+  .zlate ul { margin: 0; padding-left: 18px; }
+  .zlate li { margin: 4px 0; font-size: 15px; }
+  footer { margin-top: 44px; color: var(--tlmena); font-size: 13px; }
+</style>
+
+<div class="obal">
+  <header>
+    <p class="nadtitul">Svetelná Bratislava · model mesta</p>
+    <h1>TUBA ťahák</h1>
+    <p class="uvod">Príkazy sa píšu do Ruby konzoly v SketchUpe
+    (<code>Extensions → Developer → Ruby Console</code>). Najčastejšie funkcie
+    sú aj v menu <code>Extensions → TUBA</code>.</p>
+  </header>
+
+  <section>
+    <h2>Overovanie · kataster / ArcGIS</h2>
+    <div class="riadok"><span class="prikaz">over()</span>
+      <span class="popis">zapne klikací overovač <small>(Esc = koniec)</small></span></div>
+    <div class="riadok vnoreny"><span class="prikaz">klik na dom</span>
+      <span class="popis">biela hmota = v katastri <strong>je</strong>, výpis v konzole = <strong>nie je</strong></span></div>
+    <div class="riadok vnoreny"><span class="prikaz"><kbd>N</kbd> + klik</span>
+      <span class="popis">trvalý červený pin — označenie chýbajúceho domu</span></div>
+    <div class="riadok vnoreny"><span class="prikaz">dvojklik</span>
+      <span class="popis">otvorí Google Maps na tom mieste</span></div>
+    <div class="riadok vnoreny"><span class="prikaz"><kbd>Shift</kbd> + dvojklik</span>
+      <span class="popis">geoportál Bratislavy <small>(ortofoto 2025)</small></span></div>
+    <div class="riadok vnoreny"><span class="prikaz"><kbd>Ctrl</kbd> + dvojklik</span>
+      <span class="popis">pošle súradnice do ArcGIS Pro + do schránky</span></div>
+    <div class="riadok"><span class="prikaz">stlpiky()</span>
+      <span class="popis">zoznam všetkých červených pinov</span></div>
+    <div class="riadok"><span class="prikaz">stlpik_prec()</span>
+      <span class="popis">zmaže posledný pin</span></div>
+    <div class="riadok"><span class="prikaz">stlpiky_prec()</span>
+      <span class="popis">zmaže všetky piny aj zvýraznenia</span></div>
+  </section>
+
+  <section>
+    <h2>Farbenie objektov · najprv označ geometriu</h2>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#28be5a"></span>zelen()</span>
+      <span class="popis">zelená — priesvitná hmota, vrstva TUBA_navrh</span></div>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#3278e6"></span>modra()</span>
+      <span class="popis">modrá</span></div>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#f5961e"></span>oranzova()</span>
+      <span class="popis">oranžová</span></div>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#a050dc"></span>fialova()</span>
+      <span class="popis">fialová</span></div>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#e63c3c"></span>cervena()</span>
+      <span class="popis">červená <small>(funguje aj <code>cerven()</code>)</small></span></div>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#28c8c8"></span>tyrkys()</span>
+      <span class="popis">tyrkysová</span></div>
+    <div class="riadok"><span class="prikaz"><span class="bodka" style="background:#f064b4"></span>ruzova()</span>
+      <span class="popis">ružová — tip: každý člen tímu používa svoju farbu</span></div>
+  </section>
+
+  <section>
+    <h2>Navigácia a mapy</h2>
+    <div class="riadok"><span class="prikaz">najdi(85)</span>
+      <span class="popis">kamera skočí na segment S85 <small>(číslo = riadok tabuľky)</small></span></div>
+    <div class="riadok"><span class="prikaz">chod(x, y)</span>
+      <span class="popis">kamera na S-JTSK súradnice</span></div>
+    <div class="riadok"><span class="prikaz">mapa() / gm()</span>
+      <span class="popis">Google Maps na stred obrazovky</span></div>
+    <div class="riadok"><span class="prikaz">kde()</span>
+      <span class="popis">vypíše súradnice stredu obrazovky</span></div>
+  </section>
+
+  <section>
+    <h2>Úpravy a údržba</h2>
+    <div class="riadok"><span class="prikaz">vyska(6)</span>
+      <span class="popis">označeným objektom nastaví výšku 6 m <small>(funguje aj na viac naraz)</small></span></div>
+    <div class="riadok"><span class="prikaz">nahor()</span>
+      <span class="popis">vytiahne zapadnuté objekty spod zeme <small>(strážnik to robí aj sám)</small></span></div>
+    <div class="riadok"><span class="prikaz">prehlad()</span>
+      <span class="popis">zoznam ručne pridaných objektov a pinov po segmentoch</span></div>
+    <div class="riadok"><span class="prikaz">zamkni()</span>
+      <span class="popis">zamkne podklady proti náhodnému chytaniu</span></div>
+    <div class="riadok"><span class="prikaz">odomkni()</span>
+      <span class="popis">odomkne všetko</span></div>
+    <div class="riadok"><span class="prikaz">tuba</span>
+      <span class="popis">záchrana — znovu načíta všetky skripty a zapne overovač</span></div>
+  </section>
+
+  <section>
+    <h2>S-tagy · kruhy segmentov</h2>
+    <div class="stavy">
+      <span class="stav"><span class="bodka" style="background:#28a03c"></span>done</span>
+      <span class="stav"><span class="bodka" style="background:#f09614"></span>in progress</span>
+      <span class="stav"><span class="bodka" style="background:#1e5adc"></span>bez stavu</span>
+    </div>
+    <div class="riadok" style="border-top:1px solid var(--linka)">
+      <span class="prikaz">tagy</span>
+      <span class="popis">prestaví všetky kruhy podľa aktuálnej tabuľky — cestu k skriptu si nájde sám
+      <small>(čísla S = riadky tabuľky, stred kruhu = poloha z linku; staré kruhy zmaže a postaví nanovo)</small></span></div>
+  </section>
+
+  <div class="zlate">
+    <h2>Zlaté pravidlá</h2>
+    <ul>
+      <li>Po skriptových akciách hneď <kbd>Ctrl</kbd>+<kbd>S</kbd>.</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> vracia aj skriptové operácie — vieš si tým zmazať tagy.</li>
+      <li>Nepracujte dvaja naraz v tom istom .skp súbore.</li>
+    </ul>
+  </div>
+
+  <footer>Kontrola 3D modelu mesta · Hlavné mesto SR Bratislava · stav skriptov 27. 8. 2026</footer>
+</div>
